@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Mens Barbershop, Cartierville</title>
+<!--
+  MAQUETTE Golden Mens. Un seul fichier : le style en haut, la page au milieu, un petit script en bas.
+  Tout ce qui est image, vidéo et logo est RÉEL (copié du dépôt GoldenMens).
+  Cherche le mot « RÉGLAGE » pour trouver ce qui s'ajuste facilement.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* RÉGLAGE : les trois couleurs de la marque (prises dans le site actuel) et l'arrondi unique. */
+:root{
+  --noir:#050505;
+  --or:#e2c77e;
+  --creme:#f5f3ee;
+  --rayon:18px;
+  --rebond:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box}
+/* overflow-x:clip empêche la page de glisser de côté à cause du ruban penché. */
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--noir);color:var(--creme);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* Les gros titres : la même police que le site actuel, en version étroite et très grasse. */
+.gros{font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:0.86;margin:0}
+
+/* LE VERRE : utilisé seulement dans le haut de page, parce qu'une vidéo bouge derrière. */
+.verre{background:rgba(20,18,14,0.42);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.16),0 20px 40px -20px rgba(0,0,0,0.7)}
+
+/* LA BARRE DU HAUT : le vrai logo à gauche, les liens, le bouton. */
+.barre{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:26px;padding:8px 8px 8px 22px;border-radius:100px;white-space:nowrap}
+.barre img{height:44px;width:auto;display:block}
+.barre a.lien{font-weight:600;font-size:15px;opacity:0.85}
+.barre a.lien:hover{opacity:1;color:var(--or)}
+.bouton{display:inline-block;padding:14px 24px;border-radius:100px;background:var(--or);color:var(--noir);font-weight:800;font-size:15px;transition:transform .35s var(--rebond)}
+.bouton:hover{transform:scale(1.07) rotate(-2deg)}
+
+/* LE HAUT DE PAGE : la vidéo du salon remplit le fond, floutée. Trois vidéos nettes sont posées devant. */
+.haut{position:relative;min-height:100vh;padding:130px 5vw 60px;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4vw;overflow:hidden}
+.haut .fond{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(0.42) saturate(120%)}
+.haut > *:not(.fond){position:relative;min-width:0}
+.haut h1{font-size:clamp(64px,10.4vw,190px)}
+.haut h1 span{display:block}
+.haut h1 .or{color:var(--or)}
+.haut .carte{margin-top:34px;padding:22px 24px;border-radius:var(--rayon);max-width:500px}
+.haut .carte p{margin:0 0 18px}
+.haut .carte .ligne{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.haut .carte .tel{font-weight:800;font-size:19px}
+
+/* LES TROIS VIDÉOS : posées en éventail. Au survol, une vidéo se redresse et passe devant. */
+.eventail{display:flex;justify-content:center;align-items:center;height:min(74vh,640px)}
+.eventail video{height:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--rayon);background:#111;box-shadow:0 40px 60px -30px rgba(0,0,0,0.9);transition:transform .5s var(--rebond);margin:0 -5%}
+.eventail video:nth-child(1){transform:rotate(-9deg) translateY(26px) scale(0.86)}
+.eventail video:nth-child(2){z-index:2}
+.eventail video:nth-child(3){transform:rotate(9deg) translateY(26px) scale(0.86)}
+.eventail video:hover{transform:rotate(0) scale(1.03);z-index:3}
+
+/* LE RUBAN : les services défilent sans arrêt sur un aplat or. */
+.ruban{background:var(--or);color:var(--noir);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.02);position:relative;z-index:3}
+.ruban div{display:flex;gap:44px;width:max-content;animation:defile 30s linear infinite}
+.ruban span{font-stretch:62%;font-weight:900;font-size:30px;text-transform:uppercase;white-space:nowrap}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* LES RÉSULTATS : de vraies coupes faites au salon. */
+.resultats{padding:130px 5vw 110px}
+.entete{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px}
+.entete h2{font-size:clamp(54px,8vw,150px)}
+.entete h2 span{color:var(--or)}
+.entete p{max-width:330px;margin:0;opacity:0.8}
+.coupes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.coupe{position:relative;aspect-ratio:3/4;border-radius:var(--rayon);overflow:hidden;transition:transform .5s var(--rebond)}
+.coupe:nth-child(even){transform:translateY(34px)}
+.coupe:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.coupe img{width:100%;height:100%;object-fit:cover;display:block}
+.coupe b{position:absolute;left:10px;bottom:10px;padding:8px 14px;border-radius:100px;background:var(--or);color:var(--noir);font-size:14px}
+
+/* AVANT ET APRÈS : deux images l'une sur l'autre. Le curseur décide jusqu'où on voit l'image « avant ». */
+.avantapres{padding:60px 5vw 130px;display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center}
+.avantapres h2{font-size:clamp(54px,7vw,130px)}
+.avantapres h2 span{color:var(--or)}
+.avantapres p{max-width:400px;opacity:0.8}
+.comparer{position:relative;--position:50%;aspect-ratio:4/5;max-height:80vh;border-radius:var(--rayon);overflow:hidden;background:#111;user-select:none}
+.comparer .apres,.comparer .avant{position:absolute;inset:0;background-size:cover;background-position:center}
+.comparer .apres{background-image:url(img/coupe-signature.jpg)}
+/* L'image « avant » est coupée à droite du curseur. Ici c'est un emplacement rayé, en attendant la vraie photo. */
+.comparer .avant{clip-path:inset(0 calc(100% - var(--position)) 0 0);background:repeating-linear-gradient(135deg,#2b2720 0 26px,#231f19 26px 52px);padding:74px 20px 0;font-weight:700;font-size:15px;width:100%}
+.comparer .avant span{display:block;max-width:150px}
+.comparer .trait{position:absolute;top:0;bottom:0;left:var(--position);width:4px;margin-left:-2px;background:var(--or);pointer-events:none}
+.comparer .poignee{position:absolute;top:50%;left:var(--position);width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--or);pointer-events:none;box-shadow:0 12px 24px -8px rgba(0,0,0,0.8)}
+/* Les deux petits triangles de la poignée, dessinés avec des bordures. */
+.comparer .poignee::before,.comparer .poignee::after{content:'';position:absolute;top:50%;margin-top:-7px;border:7px solid transparent}
+.comparer .poignee::before{left:9px;border-right-color:var(--noir)}
+.comparer .poignee::after{right:9px;border-left-color:var(--noir)}
+.comparer .etiquette{position:absolute;top:18px;padding:8px 16px;border-radius:100px;background:var(--creme);color:var(--noir);font-weight:800;font-size:14px}
+.comparer .etiquette.g{left:18px}.comparer .etiquette.d{right:18px}
+/* Le vrai curseur est invisible et couvre toute l'image : on le glisse, ou on utilise les flèches du clavier. */
+.comparer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+
+/* LES BARBIERS : cinq vrais portraits sur un aplat or, posés sur une courbe. */
+.barbiers{background:var(--or);color:var(--noir);padding:120px 5vw 150px;border-radius:60px 60px 0 0}
+.barbiers h2{font-size:clamp(54px,8vw,150px);margin-bottom:70px}
+.rangee{display:flex;justify-content:center;gap:14px}
+.barbier{width:18%;text-align:center;transition:transform .5s var(--rebond)}
+.barbier:nth-child(1){transform:rotate(-8deg) translateY(56px)}
+.barbier:nth-child(2){transform:rotate(-4deg) translateY(16px)}
+.barbier:nth-child(4){transform:rotate(4deg) translateY(16px)}
+.barbier:nth-child(5){transform:rotate(8deg) translateY(56px)}
+.barbier:hover{transform:translateY(-18px) rotate(0)}
+.barbier img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--rayon);display:block}
+.barbier b{display:block;margin-top:12px;font-stretch:62%;font-weight:900;font-size:30px;text-transform:uppercase}
+
+/* LE PIED DE PAGE : le vrai logo en très grand. */
+.pied{padding:110px 5vw 50px;text-align:center}
+.pied img{width:min(62vw,780px);height:auto}
+.pied .infos{display:flex;justify-content:center;gap:50px;margin-top:50px;flex-wrap:wrap;opacity:0.85}
+.pied .infos b{display:block;color:var(--or)}
+
+/* L'APPARITION : un bloc monte doucement quand il entre dans l'écran. */
+.monte{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s var(--rebond)}
+.monte.vu{opacity:1;transform:none}
+
+/* TÉLÉPHONE */
+@media (max-width:860px){
+  .barre{gap:10px;padding:6px 6px 6px 14px}
+  .barre a.lien{display:none}
+  .barre img{height:36px}
+  .bouton{padding:12px 18px}
+  .haut{grid-template-columns:1fr;padding:110px 20px 50px;gap:30px}
+  .eventail{height:50vh}
+  .eventail video{margin:0 -9%}
+  .entete{display:block}
+  .entete p{margin-top:16px}
+  .resultats{padding:80px 20px}
+  .coupes{grid-template-columns:1fr 1fr}
+  .coupe:nth-child(even){transform:none}
+  .avantapres{grid-template-columns:1fr;padding:30px 20px 90px}
+  .barbiers{padding:80px 20px 90px;border-radius:36px 36px 0 0}
+  .rangee{flex-wrap:wrap}
+  .barbier{width:46%}
+  .barbier:nth-child(n){transform:none}
+  .pied .infos{gap:24px}
+}
+/* Si la personne a demandé moins de mouvement, on arrête le ruban. */
+@media (prefers-reduced-motion:reduce){.ruban div{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="barre verre">
+  <a href="#haut"><img src="img/logo.png" alt="Golden Mens"></a>
+  <a class="lien" href="#resultats">Résultats</a>
+  <a class="lien" href="#barbiers">Barbiers</a>
+  <a class="lien" href="#contact">Nous trouver</a>
+  <a class="bouton" href="tel:+14389928101">Réserver</a>
+</nav>
+
+<header class="haut" id="haut">
+  <!-- RÉGLAGE : la vidéo de fond. Change le fichier video/hero.mp4 pour en mettre une autre. -->
+  <video class="fond" src="video/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline></video>
+  <div>
+    <h1 class="gros"><span>Élevez</span><span>votre <span class="or" style="display:inline">style.</span></span></h1>
+    <div class="carte verre">
+      <p>Barbershop à Cartierville depuis 2019. Regarde les coupes, choisis ton barbier, réserve ta chaise.</p>
+      <div class="ligne"><a class="bouton" href="tel:+14389928101">Réserver ma coupe</a><a class="tel" href="tel:+14389928101">438 992-8101</a></div>
+    </div>
+  </div>
+  <div class="eventail">
+    <video src="video/reel-03.mp4" poster="img/reel-03.jpg" autoplay muted loop playsinline></video>
+    <video src="video/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline></video>
+    <video src="video/reel-05.mp4" poster="img/reel-05.jpg" autoplay muted loop playsinline></video>
+  </div>
+</header>
+
+<div class="ruban" aria-hidden="true"><div id="ruban"></div></div>
+
+<section class="resultats" id="resultats">
+  <div class="entete">
+    <h2 class="gros monte">Le résultat <span>d'abord.</span></h2>
+    <p class="monte">De vraies coupes faites au salon. Passe la souris sur une photo pour la regarder de près.</p>
+  </div>
+  <div class="coupes">
+    <div class="coupe monte"><img src="img/skin-fade.jpg" alt="Skin fade"><b>Skin fade</b></div>
+    <div class="coupe monte"><img src="img/coupe-bouclee.jpg" alt="Coupe bouclée"><b>Coupe bouclée</b></div>
+    <div class="coupe monte"><img src="img/coupe-barbe.jpg" alt="Coupe et barbe"><b>Coupe et barbe</b></div>
+    <div class="coupe monte"><img src="img/coupe-ciseaux.jpg" alt="Coupe aux ciseaux"><b>Coupe aux ciseaux</b></div>
+    <div class="coupe monte"><img src="img/transfo.jpg" alt="Transformation"><b>Transformation</b></div>
+  </div>
+</section>
+
+<section class="avantapres">
+  <div>
+    <h2 class="gros monte">Avant, <span>après.</span></h2>
+    <p class="monte">Glisse le curseur pour voir la différence entre l'arrivée et la sortie de la chaise.</p>
+  </div>
+  <div class="comparer monte" id="comparer">
+    <div class="apres" role="img" aria-label="La coupe terminée"></div>
+    <div class="avant"><span>Photo « avant » à fournir par le salon</span></div>
+    <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+    <span class="trait"></span><span class="poignee"></span>
+    <!-- RÉGLAGE : value="50" est la position de départ du curseur, de 0 à 100. -->
+    <input type="range" min="0" max="100" value="50" aria-label="Déplacer la séparation entre avant et après">
+  </div>
+</section>
+
+<section class="barbiers" id="barbiers">
+  <h2 class="gros monte">Choisis ton barbier.</h2>
+  <div class="rangee monte">
+    <div class="barbier"><img src="img/barbier-gouna.jpg" alt="Gouna"><b>Gouna</b></div>
+    <div class="barbier"><img src="img/barbier-lotfi.jpg" alt="Lotfi"><b>Lotfi</b></div>
+    <div class="barbier"><img src="img/barbier-mikey.jpg" alt="Mikey"><b>Mikey</b></div>
+    <div class="barbier"><img src="img/barbier-mouad.jpg" alt="Mouad"><b>Mouad</b></div>
+    <div class="barbier"><img src="img/barbier-taha.jpg" alt="Taha"><b>Taha</b></div>
+  </div>
+</section>
+
+<footer class="pied" id="contact">
+  <img src="img/logo.png" alt="Golden Mens">
+  <div class="infos">
+    <div><b>Adresse</b>6007 boul. Gouin O, Montréal (Cartierville)</div>
+    <div><b>Téléphone</b>438 992-8101</div>
+  </div>
+</footer>
+
+<script>
+// LE RUBAN : la liste des services, écrite deux fois de suite pour que le défilement tourne sans coupure.
+// RÉGLAGE : ajoute ou retire un service dans cette liste.
+const SERVICES = ['Skin fade', 'Taper fade', 'Burst fade', 'Coupe et barbe', 'Coupe bouclée', 'Coupe aux ciseaux', 'Design au rasoir', 'Mullet moderne', 'Twists', 'Coupe enfant'];
+const ruban = document.getElementById('ruban');
+for (let tour = 0; tour < 2; tour++) {
+  for (const service of SERVICES) {
+    const mot = document.createElement('span');
+    mot.textContent = service;
+    ruban.appendChild(mot);
+  }
+}
+
+// AVANT ET APRÈS : la valeur du curseur (0 à 100) devient la position de la séparation.
+const comparer = document.getElementById('comparer');
+comparer.querySelector('input').addEventListener('input', function (evenement) {
+  comparer.style.setProperty('--position', evenement.target.value + '%');
+});
+
+// L'APPARITION : on ajoute la classe « vu » quand un bloc entre dans l'écran.
+const observateur = new IntersectionObserver(function (entrees) {
+  for (const entree of entrees) {
+    if (entree.isIntersecting) entree.target.classList.add('vu');
+  }
+}, { threshold: 0.15 });
+document.querySelectorAll('.monte').forEach(function (bloc) { observateur.observe(bloc); });
+</script>
+</body>
+</html>
