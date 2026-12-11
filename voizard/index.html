@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voizard Rochon, notaires, version vivante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* VOIZARD ROCHON, notaires à Sainte-Adèle depuis 1950.
+   Un notaire reste sérieux : la vie vient de la couleur et de petits gestes, pas du bruit.
+   L'objet du métier : l'acte signé et scellé. Le mot géant : Signé.
+   Ce qui vit : la signature se trace toute seule, le sceau de cire tombe et s'écrase,
+   les actes sont des feuilles qu'on soulève. */
+:root{
+  /* RÉGLAGES : les couleurs */
+  --cire:#a42a1d; --sapin:#1f4034; --papier:#f6efe0; --encre:#1b1712; --or:#c79a3b; --rose:#f0d5c8;
+  --gros:'DM Serif Display',serif; --texte:'Figtree',sans-serif;
+  --rebond:cubic-bezier(0.34,1.56,0.64,1); --doux:cubic-bezier(0.16,1,0.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+.bouton{display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:27px;font-weight:700;font-size:16px;transition:transform .35s var(--rebond)}
+.bouton:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.bouton.cire{background:var(--cire);color:var(--papier)}.bouton.papier{background:var(--papier);color:var(--encre)}
+.barre{position:fixed;z-index:30;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px 7px 7px 24px;border-radius:34px;background:var(--papier);box-shadow:0 12px 30px -14px rgba(0,0,0,0.5)}
+.barre .marque{margin-right:14px;font-family:var(--gros);font-size:23px}
+.barre a.lien{padding:9px 13px;border-radius:20px;font-weight:500;font-size:15px}.barre a.lien:hover{background:var(--rose)}
+.barre .bouton{height:44px;margin-left:8px;padding:0 20px;font-size:15px}
+
+/* 1. LE HAUT : sapin plein. Le mot géant, la signature qui se trace dessous, le sceau qui tombe. */
+.haut{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--sapin);color:var(--papier)}
+.mot{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);margin:0;font-family:var(--gros);font-style:italic;font-weight:400;font-size:30vw;line-height:0.8;white-space:nowrap}
+/* La signature : un trait qui se dessine. On règle sa longueur totale dans --longueur. */
+.signature{position:absolute;left:54%;top:57%;width:min(58vw,860px);transform:translateX(-50%)}
+.signature path{fill:none;stroke:var(--or);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--longueur,2400);stroke-dashoffset:var(--longueur,2400);animation:trace 3.2s var(--doux) .5s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+/* Le sceau : il tombe de haut, s'écrase un peu, puis reste. */
+.sceau{position:absolute;right:11vw;top:42%;width:min(30vh,19vw);animation:scelle .9s var(--rebond) 2.9s backwards}
+@keyframes scelle{0%{opacity:0;transform:scale(2.6) rotate(-30deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}
+.sceau svg{display:block;width:100%;transform:rotate(-12deg);filter:drop-shadow(0 14px 12px rgba(0,0,0,0.4))}
+.haut .texte{position:absolute;left:5vw;bottom:92px;max-width:420px;font-size:19px;line-height:1.4}
+.haut .texte b{display:block;font-family:var(--gros);font-weight:400;font-size:30px;line-height:1.1;margin-bottom:8px}
+.haut .actions{position:absolute;right:5vw;bottom:92px;display:flex;gap:10px}
+.bandeau{position:absolute;left:0;right:0;bottom:0;overflow:hidden;padding:11px 0;background:var(--cire);color:var(--papier);font-family:var(--gros);font-style:italic;font-size:22px;white-space:nowrap}
+.bandeau div{display:inline-block;animation:defile 36s linear infinite}
+.bandeau span{margin:0 18px}.bandeau span:nth-child(even){color:var(--or)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* 2. LES ACTES : quatre feuilles posées de travers. Au survol une feuille se soulève et son ruban s'allonge. */
+.actes{padding:120px 5vw 140px;overflow:hidden}
+.entete{display:flex;align-items:flex-end;gap:30px;margin-bottom:80px}
+.entete h2{flex:1;margin:0;font-family:var(--gros);font-weight:400;font-size:clamp(52px,7.6vw,124px);line-height:0.92}
+.entete h2 em{color:var(--cire)}
+.entete p{max-width:340px}
+.feuilles{display:flex;justify-content:center;gap:18px}
+.feuille{position:relative;flex:none;width:min(21vw,300px);aspect-ratio:3/4;padding:30px 26px;background:#fffaf0;box-shadow:0 24px 30px -18px rgba(27,23,18,0.55);cursor:pointer;transition:transform .5s var(--rebond)}
+.feuille:nth-child(1){transform:rotate(-6deg) translateY(30px)}.feuille:nth-child(2){transform:rotate(-2deg)}.feuille:nth-child(3){transform:rotate(3deg)}.feuille:nth-child(4){transform:rotate(7deg) translateY(30px)}
+.feuille:hover{transform:rotate(0) translateY(-24px) scale(1.05);z-index:3}
+.feuille small{font-weight:700;font-size:13px;color:var(--cire)}
+.feuille h3{margin:10px 0 14px;font-family:var(--gros);font-weight:400;font-size:clamp(26px,2.8vw,42px);line-height:1}
+/* Les fausses lignes de texte d'un acte */
+.feuille .lignes{height:38%;background:repeating-linear-gradient(180deg,rgba(27,23,18,0.16) 0 2px,transparent 2px 16px)}
+/* Le ruban de couleur et sa pastille de cire en bas de la feuille */
+.feuille .ruban{position:absolute;left:26px;bottom:0;width:22px;height:70px;background:var(--couleur);transition:height .5s var(--rebond)}
+.feuille:hover .ruban{height:120px}
+.feuille .pastille{position:absolute;left:14px;bottom:54px;width:46px;height:46px;border-radius:50%;background:var(--couleur);box-shadow:inset 0 0 0 4px rgba(255,255,255,0.25)}
+.feuille .lien{position:absolute;right:22px;bottom:22px;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:4px}
+
+/* 3. L'ÉTUDE : rose pâle, la photo des bureaux dans une arche, trois chiffres. */
+.etude{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:110px 5vw;background:var(--rose)}
+.arche{justify-self:center;width:min(34vw,420px);aspect-ratio:3/4;border-radius:300px 300px 12px 12px;border:10px solid var(--sapin);background:url(img/bureaux.webp) center / cover;transition:transform .6s var(--rebond)}
+.arche:hover{transform:rotate(-3deg) scale(1.04)}
+.etude h2{margin:0;font-family:var(--gros);font-weight:400;font-size:clamp(46px,6.2vw,104px);line-height:0.95}
+.etude h2 em{color:var(--cire)}
+.faits{display:flex;gap:30px;margin:34px 0}
+.faits b{display:block;font-family:var(--gros);font-weight:400;font-size:clamp(34px,4vw,62px);line-height:1;color:var(--sapin)}
+.numero{display:inline-block;font-family:var(--gros);font-size:clamp(40px,5vw,80px);line-height:1;color:var(--cire);transition:transform .3s var(--rebond)}
+.numero:hover{transform:scale(1.05) rotate(-2deg)}
+.pied{padding:50px 5vw 0;background:var(--sapin);color:var(--papier);overflow:hidden}
+.pied .infos{display:flex;flex-wrap:wrap;gap:50px}.pied .infos b{display:block;color:var(--or)}
+.pied .nom{margin:10px 0 -3.4vw;font-family:var(--gros);font-style:italic;font-size:11.6vw;line-height:0.9;text-align:center;white-space:nowrap;color:var(--or)}
+.monte{opacity:0;transform:translateY(50px);transition:opacity .7s,transform .9s var(--rebond)}.monte.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .barre{left:12px;right:12px;transform:none;justify-content:space-between}.barre a.lien{display:none}
+  .mot{font-size:40vw;top:30%}.signature{width:92vw;top:43%}.sceau{right:8vw;top:50%;width:30vw}
+  .haut .texte{left:20px;right:20px;bottom:140px;max-width:none;font-size:16.5px}.haut .texte b{font-size:24px}
+  .haut .actions{left:20px;right:20px;bottom:62px}.haut .actions .bouton{flex:1;justify-content:center;height:50px;padding:0 8px;font-size:14px;white-space:nowrap}
+  .actes{padding:80px 0 90px}.entete{display:block;margin-bottom:40px;padding:0 20px}.entete p{margin-top:16px}
+  .feuilles{justify-content:flex-start;overflow-x:auto;padding:20px 20px 40px;scroll-snap-type:x mandatory}
+  .feuille{width:66vw;scroll-snap-align:center}.feuille:nth-child(n){transform:none}
+  .etude{grid-template-columns:1fr;padding:80px 20px}.arche{width:68vw;margin-bottom:40px}.faits{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.signature path{stroke-dashoffset:0}}
+
+/* LA SCÈNE 3D : un canevas transparent par-dessus le mot géant. Les vrais objets y sont dessinés par scene.js. */
+.scene3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* LE GRAIN : un bruit très léger sur toute la page, pour casser les aplats trop lisses. */
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E")}
+@media (max-width:860px){.scene3d{height:66%}}
+/* LE LOGO : on affiche le vrai fichier img/logo.png. S'il manque, il se retire et le nom en texte reste. */
+.barre .logo-fichier{height:30px;width:auto;margin-right:14px;display:block}
+.barre .logo-fichier + .marque{display:none}
+/* LES NOTAIRES : trois portraits réels dans des arches, posés sur une courbe douce. */
+.notaires{padding:110px 5vw 120px;background:var(--papier)}
+.notaires h2{margin:0 0 60px;font-family:var(--gros);font-weight:400;font-size:clamp(46px,6.2vw,104px);line-height:0.95}
+.notaires h2 em{color:var(--cire)}
+.portraits{display:flex;justify-content:center;gap:26px}
+.portrait{width:min(24vw,300px);text-align:center;transition:transform .5s var(--rebond)}
+.portrait:nth-child(1){transform:rotate(-3deg) translateY(24px)}.portrait:nth-child(3){transform:rotate(3deg) translateY(24px)}
+.portrait:hover{transform:translateY(-16px) rotate(0)}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:300px 300px 12px 12px;border:8px solid var(--sapin)}
+.portrait b{display:block;margin-top:16px;font-family:var(--gros);font-weight:400;font-size:26px;line-height:1.1}
+.portrait span{font-size:15px;color:var(--cire);font-weight:700}
+@media (max-width:860px){.notaires{padding:80px 20px}.portraits{flex-direction:column;align-items:center}.portrait{width:70vw}.portrait:nth-child(n){transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="barre"><img class="logo-fichier" src="img/logo.png" alt="Logo Voizard Rochon" onerror="this.remove()"><span class="marque">Voizard Rochon</span><a class="lien" href="#actes">Étapes de vie</a><a class="lien" href="#etude">L'étude</a><a class="bouton cire" href="#etude">Rendez-vous</a></nav>
+
+<header class="haut">
+  <h1 class="mot">Signé.</h1>
+  <!-- La signature : une seule ligne continue, avec un paraphe à la fin. -->
+  <svg class="signature" viewBox="0 0 980 220" aria-hidden="true">
+    <path d="M20 150 C60 40 110 30 120 110 C128 170 70 190 90 130 C120 40 190 60 180 130 C176 160 210 150 230 110 C250 70 280 80 270 130 C262 168 300 150 320 112 C340 76 372 84 360 130 C352 164 394 150 410 116 C440 50 470 40 470 120 C470 170 430 180 450 126 C476 60 540 70 524 130 C516 162 556 150 580 110 C600 76 640 90 620 132 C606 162 660 152 700 118 C760 66 820 96 760 150 C720 186 620 196 520 190 C380 182 240 186 120 200 C320 170 640 168 950 182"/>
+  </svg>
+  <canvas class="scene3d" id="scene3d"></canvas>
+  <div class="texte"><b>Où les écrits restent.</b>Une étude de notaires à Sainte-Adèle depuis 1950, trois générations, en français et en anglais.</div>
+  <div class="actions"><a class="bouton cire" href="#etude">Demander un rendez-vous</a><a class="bouton papier" href="#actes">Votre étape de vie</a></div>
+  <div class="bandeau"><div>
+    <span>Acheter une maison</span><span>❦</span><span>Se marier</span><span>❦</span><span>Préparer son testament</span><span>❦</span><span>Régler une succession</span><span>❦</span><span>Sainte-Adèle depuis 1950</span><span>❦</span>
+    <span>Acheter une maison</span><span>❦</span><span>Se marier</span><span>❦</span><span>Préparer son testament</span><span>❦</span><span>Régler une succession</span><span>❦</span><span>Sainte-Adèle depuis 1950</span><span>❦</span>
+  </div></div>
+</header>
+
+<section class="actes" id="actes">
+  <div class="entete"><h2 class="monte">Un notaire pour <em>chaque étape de vie.</em></h2><p class="monte">Soulevez la feuille qui vous concerne : la demande de rendez-vous se remplit pour vous.</p></div>
+  <div class="feuilles monte">
+    <a class="feuille" style="--couleur:#a42a1d"><small>Acte 1</small><h3>Acheter une maison</h3><div class="lignes"></div><span class="ruban"></span><span class="pastille"></span><span class="lien">Choisir</span></a>
+    <a class="feuille" style="--couleur:#c79a3b"><small>Acte 2</small><h3>Se marier</h3><div class="lignes"></div><span class="ruban"></span><span class="pastille"></span><span class="lien">Choisir</span></a>
+    <a class="feuille" style="--couleur:#1f4034"><small>Acte 3</small><h3>Préparer son testament</h3><div class="lignes"></div><span class="ruban"></span><span class="pastille"></span><span class="lien">Choisir</span></a>
+    <a class="feuille" style="--couleur:#6b3f7a"><small>Acte 4</small><h3>Régler une succession</h3><div class="lignes"></div><span class="ruban"></span><span class="pastille"></span><span class="lien">Choisir</span></a>
+  </div>
+</section>
+
+<section class="notaires" id="notaires">
+  <h2 class="monte">Les notaires <em>de l'étude.</em></h2>
+  <div class="portraits monte">
+    <div class="portrait"><img src="img/notaire-sebastien-voizard.webp" alt="Me Sébastien Voizard"><b>Me Sébastien Voizard</b><span>Notaire</span></div>
+    <div class="portrait"><img src="img/notaire-felix-rochon.webp" alt="Me Félix Rochon"><b>Me Félix Rochon</b><span>Notaire</span></div>
+    <div class="portrait"><img src="img/notaire-malaika-sagesse-lumbu.webp" alt="Me Malaika Sagesse-Lumbu"><b>Me Malaika Sagesse-Lumbu</b><span>Notaire</span></div>
+  </div>
+</section>
+
+<section class="etude" id="etude">
+  <div class="arche monte" role="img" aria-label="Les nouveaux bureaux de l'étude"></div>
+  <div><h2 class="monte">Trois générations, <em>la même étude.</em></h2>
+    <div class="faits monte"><div><b>1950</b>Fondation</div><div><b>75 ans</b>À Sainte-Adèle</div><div><b>2026</b>Nouveaux bureaux</div></div>
+    <a class="numero monte" href="tel:4502293551">450 229-3551</a></div>
+</section>
+
+<footer class="pied"><div class="infos"><div><b>Voizard Rochon, notaires</b>Sainte-Adèle, depuis 1950</div><div><b>Téléphone</b>450 229-3551</div><div><b>Nouveaux bureaux</b>75, rue de la Vallée-du-Golf, Sainte-Adèle</div></div><p class="nom">Voizard Rochon</p></footer>
+
+<script>
+// 1. La signature : on mesure la vraie longueur du trait pour que le tracé parte bien de zéro.
+const trait = document.querySelector('.signature path');
+trait.style.setProperty('--longueur', Math.ceil(trait.getTotalLength()));
+// 2. Les titres et les blocs montent en entrant dans l'écran.
+const guetteur = new IntersectionObserver(function (entrees) {
+  entrees.forEach(function (entree) { if (entree.isIntersecting) entree.target.classList.add('vu'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.monte').forEach(function (element) { guetteur.observe(element); });
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="lib/base3d.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
