@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Rouleau, version vivante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* ATELIER ROULEAU, usinage et soudure à LaSalle depuis 1967.
+   L'objet du métier : le rouleau d'acier. Ici il est dessiné en CSS et il tourne vraiment.
+   Le mot géant : ROULE. L'objet devenu interface : trois rouleaux, un par métier de l'atelier. */
+:root{
+  /* RÉGLAGES : les couleurs (l'orange et le bleu nuit viennent du site actuel) */
+  --orange:#ea5b1c; --nuit:#12283a; --acier:#c9d0d6; --clair:#eef1f3; --jaune:#ffc531;
+  --gros:'Barlow Condensed',sans-serif; --texte:'Barlow',sans-serif;
+  --rebond:cubic-bezier(0.34,1.56,0.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--clair);color:var(--nuit);font-family:var(--texte);font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+.bouton{display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:8px;font-family:var(--gros);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:0.02em;transition:transform .3s var(--rebond)}
+.bouton:hover{transform:translateY(-4px) skewX(-6deg)}
+.bouton.nuit{background:var(--nuit);color:var(--clair)}
+.bouton.blanc{background:#fff;color:var(--nuit)}
+.barre{position:fixed;z-index:30;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px 7px 7px 22px;border-radius:12px;background:var(--nuit);color:var(--clair);box-shadow:0 12px 30px -12px rgba(0,0,0,0.6)}
+.barre .marque{margin-right:14px;font-family:var(--gros);font-weight:900;font-style:italic;font-size:26px;color:var(--orange)}
+.barre a.lien{padding:8px 13px;font-weight:500;font-size:15px}
+.barre .bouton{height:42px;margin-left:8px;padding:0 18px;font-size:18px;background:var(--orange);color:#fff}
+
+/* LE ROULEAU D'ACIER : un rectangle arrondi avec des reflets. Les reflets glissent, donc il a l'air de tourner. */
+.rouleau{position:relative;border-radius:999px;background-color:var(--acier);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 40px,rgba(255,255,255,0.55) 60px,rgba(255,255,255,0) 80px,rgba(18,40,58,0.22) 120px,rgba(255,255,255,0) 160px),linear-gradient(180deg,#f4f6f7 0%,#c9d0d6 22%,#7f8b95 48%,#c9d0d6 70%,#5d6973 100%);
+  background-size:160px 100%,100% 100%;animation:tourne var(--vitesse,2.4s) linear infinite;box-shadow:0 30px 30px -14px rgba(18,40,58,0.55)}
+@keyframes tourne{to{background-position:160px 0,0 0}}
+/* Les deux bouts du rouleau */
+.rouleau::before,.rouleau::after{content:'';position:absolute;top:8%;bottom:8%;width:5%;min-width:26px;border-radius:50%;background:radial-gradient(ellipse,#5d6973 0 22%,#eef1f3 24% 40%,#8f9aa3 42% 100%)}
+.rouleau::before{left:-1%}.rouleau::after{right:-1%}
+
+/* 1. LE HAUT : orange plein, le mot géant penché, trois rouleaux qui tournent devant. */
+.haut{position:relative;height:100vh;min-height:660px;overflow:hidden;background:var(--orange)}
+.mot{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);margin:0;font-family:var(--gros);font-weight:900;font-style:italic;font-size:33vw;line-height:0.74;white-space:nowrap;color:var(--nuit);text-transform:uppercase}
+.pile{position:absolute;left:50%;top:44%;width:min(70vw,1000px);transform:translate(-50%,-50%) rotate(-7deg)}
+.pile .rouleau{height:min(13vh,110px);margin:14px 0;animation-name:tourne,arrive;animation-duration:var(--vitesse,2.4s),1s;animation-timing-function:linear,var(--rebond);animation-iteration-count:infinite,1;animation-fill-mode:none,backwards}
+.pile .rouleau:nth-child(1){width:74%;margin-left:20%;--vitesse:1.8s;animation-delay:0s,.1s}
+.pile .rouleau:nth-child(2){width:100%;--vitesse:2.6s;animation-delay:0s,.25s}
+.pile .rouleau:nth-child(3){width:58%;margin-left:8%;--vitesse:1.4s;animation-delay:0s,.4s}
+@keyframes arrive{from{transform:translateX(-120vw)}to{transform:none}}
+.haut .texte{position:absolute;left:5vw;bottom:92px;max-width:430px;font-weight:600;font-size:20px;line-height:1.3;color:#fff}
+.haut .actions{position:absolute;right:5vw;bottom:92px;display:flex;gap:10px}
+.sceau{position:absolute;right:6vw;top:17vh;display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:var(--jaune);font-family:var(--gros);font-weight:800;font-size:17px;line-height:1.05;text-align:center;text-transform:uppercase;transform:rotate(12deg);animation:balance 3s ease-in-out infinite}
+.sceau b{display:block;font-weight:900;font-size:52px;line-height:0.9}
+@keyframes balance{50%{transform:rotate(-6deg) scale(1.06)}}
+.bandeau{position:absolute;left:0;right:0;bottom:0;overflow:hidden;padding:9px 0;background:var(--nuit);color:var(--clair);font-family:var(--gros);font-weight:800;font-style:italic;font-size:26px;text-transform:uppercase;white-space:nowrap}
+.bandeau div{display:inline-block;animation:defile 26s linear infinite}
+.bandeau span{margin:0 18px}.bandeau span:nth-child(even){color:var(--orange)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* 2. LES TROIS MÉTIERS : un rouleau par métier. Au survol il accélère et la carte se penche. */
+.metiers{padding:120px 5vw 130px}
+.entete{display:flex;align-items:flex-end;gap:30px;margin-bottom:70px}
+.entete h2{flex:1;margin:0;font-family:var(--gros);font-weight:900;font-style:italic;font-size:clamp(60px,9vw,150px);line-height:0.82;text-transform:uppercase}
+.entete h2 span{color:var(--orange)}
+.entete p{max-width:340px;font-weight:500}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.metier{position:relative;padding:26px 24px 30px;border-radius:14px;overflow:hidden;transition:transform .45s var(--rebond)}
+.metier:hover{transform:translateY(-12px) rotate(-1.5deg)}
+.metier:hover .rouleau{--vitesse:.5s}
+.metier .n{font-family:var(--gros);font-weight:800;font-size:20px}
+.metier h3{margin:4px 0 24px;font-family:var(--gros);font-weight:900;font-style:italic;font-size:clamp(48px,5.4vw,86px);line-height:0.85;text-transform:uppercase}
+.metier .rouleau{height:62px;margin:0 -60px 24px -10px}
+.m1{background:var(--nuit);color:var(--clair)}.m2{background:var(--orange);color:#fff}.m3{background:var(--jaune);color:var(--nuit)}
+
+/* 3. LA PIÈCE : la vraie photo d'une pièce de l'atelier, dans un cadre penché, sur bleu nuit. */
+.piece{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:110px 5vw;background:var(--nuit);color:var(--clair);overflow:hidden}
+.piece h2{margin:0;font-family:var(--gros);font-weight:900;font-style:italic;font-size:clamp(56px,7.4vw,124px);line-height:0.84;text-transform:uppercase}
+.piece h2 span{color:var(--jaune)}
+.piece .numero{display:inline-block;margin:26px 0 12px;font-family:var(--gros);font-weight:900;font-size:clamp(50px,6vw,96px);line-height:1;color:var(--orange);transition:transform .3s var(--rebond)}
+.piece .numero:hover{transform:scale(1.06) skewX(-6deg)}
+.cadre{position:relative;justify-self:center;width:min(34vw,430px);transform:rotate(5deg);transition:transform .6s var(--rebond)}
+.cadre:hover{transform:rotate(-2deg) scale(1.04)}
+.cadre img{display:block;width:100%;border-radius:14px;border:10px solid var(--clair)}
+.cadre span{position:absolute;left:-30px;bottom:34px;padding:8px 16px;background:var(--orange);color:#fff;font-family:var(--gros);font-weight:800;font-size:22px;text-transform:uppercase;transform:rotate(-8deg)}
+.pied{padding:50px 5vw 0;background:var(--orange);color:var(--nuit);overflow:hidden}
+.pied .infos{display:flex;flex-wrap:wrap;gap:50px;font-weight:500}.pied .infos b{display:block;font-weight:600}
+.pied .nom{margin:10px 0 -3vw;font-family:var(--gros);font-weight:900;font-style:italic;font-size:25vw;line-height:0.8;text-align:center;white-space:nowrap;text-transform:uppercase}
+.monte{opacity:0;transform:translateY(50px);transition:opacity .7s,transform .9s var(--rebond)}.monte.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .barre{left:12px;right:12px;transform:none;justify-content:space-between}.barre a.lien{display:none}
+  .mot{font-size:56vw;top:32%}.pile{width:92vw;top:36%}.pile .rouleau{height:64px;margin:10px 0}
+  .sceau{right:14px;top:84px;width:100px;height:100px;font-size:12px}.sceau b{font-size:34px}
+  .haut .texte{left:20px;right:20px;bottom:138px;max-width:none;font-size:17px}
+  .haut .actions{left:20px;right:20px;bottom:60px}.haut .actions .bouton{flex:1;justify-content:center;padding:0 6px;font-size:16px;height:50px;white-space:nowrap}
+  .metiers{padding:80px 20px}.entete{display:block;margin-bottom:36px}.entete p{margin-top:16px}
+  .trois{grid-template-columns:1fr}
+  .piece{grid-template-columns:1fr;padding:80px 20px}.cadre{width:70vw;margin-top:30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* LA SCÈNE 3D : un canevas transparent par-dessus le mot géant. Les vrais objets y sont dessinés par scene.js. */
+.scene3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* LE GRAIN : un bruit très léger sur toute la page, pour casser les aplats trop lisses. */
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E")}
+@media (max-width:860px){.scene3d{height:66%}}
+/* LE LOGO : on affiche le vrai fichier img/logo.png. S'il manque, il se retire et le nom en texte reste. */
+.barre .logo-fichier{height:30px;width:auto;margin-right:14px;display:block}
+.barre .logo-fichier + .marque{display:none}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="barre"><img class="logo-fichier" src="img/logo.png" alt="Logo Atelier Rouleau" onerror="this.remove()"><span class="marque">Atelier Rouleau</span><a class="lien" href="#metiers">Nos métiers</a><a class="lien" href="#piece">Réalisations</a><a class="bouton" href="#piece">514 364-4345</a></nav>
+
+<header class="haut">
+  <p class="mot">Roule.</p>
+  <canvas class="scene3d" id="scene3d"></canvas>
+  <div class="sceau"><span>Depuis<b>1967</b>à LaSalle</span></div>
+  <p class="texte">Vos pièces usinées, soudées et assemblées sous un même toit.</p>
+  <div class="actions"><a class="bouton nuit" href="#piece">Demander une soumission</a><a class="bouton blanc" href="#metiers">Nos métiers</a></div>
+  <div class="bandeau"><div>
+    <span>Usinage</span><span>●</span><span>Soudure</span><span>●</span><span>Assemblage</span><span>●</span><span>Rouleaux de tout genre</span><span>●</span><span>Pièces sur mesure</span><span>●</span><span>LaSalle depuis 1967</span><span>●</span>
+    <span>Usinage</span><span>●</span><span>Soudure</span><span>●</span><span>Assemblage</span><span>●</span><span>Rouleaux de tout genre</span><span>●</span><span>Pièces sur mesure</span><span>●</span><span>LaSalle depuis 1967</span><span>●</span>
+  </div></div>
+</header>
+
+<section class="metiers" id="metiers">
+  <div class="entete"><h2 class="monte">Trois métiers, <span>un seul toit.</span></h2><p class="monte">Nous fabriquons des rouleaux de tout genre et vos pièces sur mesure, puis nous les assemblons et les testons sur place.</p></div>
+  <div class="trois">
+    <div class="metier m1 monte"><span class="n">01</span><h3>Usiner</h3><div class="rouleau"></div><p>Vos pièces sur mesure, au tour et à la fraiseuse.</p></div>
+    <div class="metier m2 monte"><span class="n">02</span><h3>Souder</h3><div class="rouleau" style="--vitesse:3.2s"></div><p>La soudure industrielle, faite dans le même atelier.</p></div>
+    <div class="metier m3 monte"><span class="n">03</span><h3>Assembler</h3><div class="rouleau" style="--vitesse:1.8s"></div><p>On assemble et on teste sur place avant de livrer.</p></div>
+  </div>
+</section>
+
+<section class="piece" id="piece">
+  <div><h2 class="monte">Une pièce à faire ? <span>On la sort.</span></h2><a class="numero monte" href="tel:5143644345">514 364-4345</a><p class="monte">Atelier d'usinage et de soudure industrielle à LaSalle. Envoyez votre plan, on vous revient avec une soumission.</p></div>
+  <div class="cadre monte"><img src="img/rouleau-piece.jpg" alt="Pièce d'acier usinée à l'atelier"><span>Sortie de l'atelier</span></div>
+</section>
+
+<footer class="pied"><div class="infos"><div><b>Atelier Rouleau</b>LaSalle, depuis 1967</div><div><b>Téléphone</b>514 364-4345</div><div><b>Adresse et heures</b>À confirmer</div></div><p class="nom">Rouleau</p></footer>
+
+<script>
+// Les titres et les cartes montent en entrant dans l'écran.
+const guetteur = new IntersectionObserver(function (entrees) {
+  entrees.forEach(function (entree) { if (entree.isIntersecting) entree.target.classList.add('vu'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.monte').forEach(function (element) { guetteur.observe(element); });
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="lib/base3d.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
