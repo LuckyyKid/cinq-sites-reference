@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valois, déménagement, version vivante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+/* VALOIS, déménagement en Mauricie depuis 1926.
+   L'objet du métier : la boîte de carton. Le mot géant : 1926.
+   L'objet devenu interface : la pile de boîtes, une boîte par service.
+   Ce qui vit : un camion dessiné traverse l'écran, les boîtes tombent en place, la vraie photo du camion glisse. */
+:root{
+  /* RÉGLAGES : les couleurs (bleu marine et orange du site actuel, plus le carton) */
+  --marine:#15284b; --orange:#ee6b2a; --carton:#d9a868; --carton-fonce:#b9853f; --creme:#f7efe0; --ciel:#a9cdf2;
+  --gros:'Rubik',sans-serif; --rebond:cubic-bezier(0.34,1.56,0.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--marine);font-family:var(--gros);font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+.bouton{display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:27px;font-weight:700;font-size:16.5px;transition:transform .35s var(--rebond)}
+.bouton:hover{transform:scale(1.06) rotate(-2deg)}
+.bouton.orange{background:var(--orange);color:#fff}.bouton.creme{background:var(--creme);color:var(--marine)}
+.barre{position:fixed;z-index:30;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px 7px 7px 24px;border-radius:34px;background:var(--creme);box-shadow:0 12px 30px -12px rgba(0,0,0,0.5)}
+.barre .marque{margin-right:14px;font-weight:900;font-style:italic;font-size:22px;letter-spacing:-0.02em}
+.barre a.lien{padding:9px 13px;border-radius:20px;font-weight:500;font-size:15px}.barre a.lien:hover{background:var(--ciel)}
+.barre .bouton{height:44px;margin-left:8px;padding:0 20px;font-size:15px}
+
+/* 1. LE HAUT : marine plein, l'année en géant, la pile de boîtes devant, le camion qui passe en bas. */
+.haut{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--marine);color:var(--creme)}
+.annee{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);margin:0;font-weight:900;font-size:36vw;line-height:0.8;letter-spacing:-0.05em;color:var(--orange)}
+/* La boîte de carton : un rectangle, un ruban au milieu, deux rabats. */
+.boite{position:relative;background:var(--carton);border-radius:6px;box-shadow:inset 0 -10px 0 rgba(0,0,0,0.08),0 24px 26px -14px rgba(0,0,0,0.5);animation:tombe .9s var(--rebond) backwards}
+.boite::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:13%;margin-left:-6.5%;background:var(--carton-fonce);opacity:0.55}
+.boite::after{content:'';position:absolute;left:0;right:0;top:0;height:16%;background:rgba(255,255,255,0.14);border-radius:6px 6px 0 0}
+@keyframes tombe{from{transform:translateY(-110vh) rotate(var(--r,0deg))}to{transform:rotate(var(--r,0deg))}}
+.pile{position:absolute;left:50%;top:50%;width:min(46vh,30vw);transform:translate(-50%,-50%)}
+.pile .boite{transform:rotate(var(--r,0deg))}
+.pile .b1{width:56%;aspect-ratio:1.2;margin:0 auto -2px 34%;--r:5deg;animation-delay:.7s}
+.pile .b2{width:78%;aspect-ratio:1.5;margin:0 auto -2px 4%;--r:-3deg;animation-delay:.45s}
+.pile .b3{width:100%;aspect-ratio:1.7;--r:1deg;animation-delay:.2s}
+.haut .texte{position:absolute;left:5vw;top:24vh;max-width:330px;font-weight:700;font-size:23px;line-height:1.25}
+.haut .actions{position:absolute;right:5vw;top:30vh;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.badge{position:absolute;right:20vw;top:15vh;display:grid;place-items:center;width:140px;height:140px;border-radius:50%;background:var(--creme);color:var(--marine);font-weight:500;font-size:14px;line-height:1.1;text-align:center;transform:rotate(-10deg);animation:balance 3.4s ease-in-out infinite}
+.badge b{display:block;font-weight:900;font-size:34px}
+@keyframes balance{50%{transform:rotate(8deg) scale(1.07)}}
+/* La route et le camion dessiné, qui traverse l'écran de gauche à droite sans arrêt. */
+.route{position:absolute;left:0;right:0;bottom:46px;height:118px;border-bottom:8px solid var(--creme)}
+.route::after{content:'';position:absolute;left:0;right:0;bottom:-30px;height:5px;background:repeating-linear-gradient(90deg,var(--orange) 0 46px,transparent 46px 92px);animation:lignes 1.1s linear infinite}
+@keyframes lignes{to{background-position:-92px 0}}
+.camion{position:absolute;bottom:0;left:0;width:330px;animation:roule 11s linear infinite}
+@keyframes roule{from{transform:translateX(-360px)}to{transform:translateX(100vw)}}
+.camion .roue{transform-box:fill-box;transform-origin:center;animation:tourne .7s linear infinite}
+.camion .caisse{animation:saute .5s ease-in-out infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes saute{50%{transform:translateY(-2px)}}
+.bandeau{position:absolute;left:0;right:0;bottom:0;overflow:hidden;padding:10px 0;background:var(--orange);color:#fff;font-weight:900;font-style:italic;font-size:19px;text-transform:uppercase;white-space:nowrap}
+.bandeau div{display:inline-block;animation:defile 28s linear infinite}
+.bandeau span{margin:0 18px}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* 2. LES SERVICES : trois grosses boîtes. Au survol une boîte se soulève et penche. */
+.services{padding:120px 5vw 130px}
+.entete{display:flex;align-items:flex-end;gap:30px;margin-bottom:70px}
+.entete h2{flex:1;margin:0;font-weight:900;font-size:clamp(50px,7.4vw,118px);line-height:0.9;letter-spacing:-0.04em}
+.entete h2 span{color:var(--orange)}
+.entete p{max-width:340px;font-weight:500}
+.cartons{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:end}
+.carton{position:relative;padding:60px 26px 30px;background:var(--carton);border-radius:8px;box-shadow:inset 0 -12px 0 rgba(0,0,0,0.08),0 30px 30px -18px rgba(21,40,75,0.5);transition:transform .5s var(--rebond)}
+.carton:nth-child(1){transform:rotate(-2.5deg)}.carton:nth-child(2){transform:rotate(1.5deg);padding-bottom:70px}.carton:nth-child(3){transform:rotate(-1deg);padding-bottom:50px}
+.carton:hover{transform:translateY(-22px) rotate(3deg)}
+/* Le ruban adhésif en haut de la boîte */
+.carton::before{content:'';position:absolute;left:50%;top:0;width:80px;height:46px;margin-left:-40px;background:var(--carton-fonce);opacity:0.6}
+.carton .tampon{display:inline-block;padding:4px 12px;border:3px solid var(--marine);border-radius:6px;font-weight:900;font-size:14px;text-transform:uppercase;transform:rotate(-4deg)}
+.carton h3{margin:16px 0 8px;font-weight:900;font-size:clamp(32px,3.6vw,56px);line-height:0.95;letter-spacing:-0.03em}
+.carton p{font-weight:500}
+
+/* 3. LA PHOTO : le vrai camion devant le pont, dans une fenêtre arrondie. La photo glisse lentement. */
+.photo{position:relative;padding:110px 5vw 120px;background:var(--ciel);overflow:hidden}
+.photo h2{margin:0 0 50px;font-weight:900;font-size:clamp(50px,7.4vw,118px);line-height:0.9;letter-spacing:-0.04em}
+.photo h2 span{color:var(--orange)}
+.fenetre{height:min(46vw,420px);border-radius:210px;border:10px solid var(--marine);background:url(img/camion-pont.webp) center 30% / cover no-repeat;animation:glisse 18s ease-in-out infinite alternate}
+@keyframes glisse{to{background-position:center 75%}}
+.bas{display:flex;align-items:center;gap:30px;margin-top:46px}
+.bas p{flex:1;max-width:520px;font-weight:500}
+.bas .numero{font-weight:900;font-size:clamp(40px,5.6vw,88px);line-height:1;letter-spacing:-0.04em;transition:transform .3s var(--rebond)}
+.bas .numero:hover{transform:scale(1.05) rotate(-2deg)}
+.pied{padding:50px 5vw 0;background:var(--marine);color:var(--creme);overflow:hidden}
+.pied .infos{display:flex;flex-wrap:wrap;gap:50px}.pied .infos b{display:block;font-weight:700;color:var(--orange)}
+.pied .nom{margin:20px 0 -2.5vw;font-weight:900;font-style:italic;font-size:24vw;line-height:0.8;letter-spacing:-0.05em;text-align:center;white-space:nowrap;color:var(--orange)}
+.monte{opacity:0;transform:translateY(50px);transition:opacity .7s,transform .9s var(--rebond)}.monte.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .barre{left:12px;right:12px;transform:none;justify-content:space-between}.barre a.lien{display:none}
+  .annee{font-size:46vw;top:36%}.pile{width:50vw;top:40%}
+  .badge{right:14px;top:84px;width:92px;height:92px;font-size:10px}.badge b{font-size:22px}
+  .haut .texte{left:20px;right:120px;top:92px;max-width:none;font-size:18px}
+  .haut .actions{left:20px;right:20px;top:auto;bottom:196px;flex-direction:row;align-items:stretch}
+  .haut .actions .bouton{flex:1;justify-content:center;height:50px;padding:0 8px;font-size:14px;white-space:nowrap}
+  .camion{width:230px}.route{height:84px}
+  .services,.photo{padding:80px 20px}.entete{display:block;margin-bottom:36px}.entete p{margin-top:16px}
+  .cartons{grid-template-columns:1fr}.carton:nth-child(n){transform:none;padding-bottom:30px}
+  .fenetre{height:60vw;border-radius:30vw}.bas{display:block}.bas .numero{display:block;margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* LA SCÈNE 3D : un canevas transparent par-dessus le mot géant. Les vrais objets y sont dessinés par scene.js. */
+.scene3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* LE GRAIN : un bruit très léger sur toute la page, pour casser les aplats trop lisses. */
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E")}
+@media (max-width:860px){.scene3d{height:66%}}
+/* LE VERRE DÉPOLI (essai) : la barre, la phrase du haut et la pastille laissent voir les boîtes et le chiffre derrière, en flou. */
+.barre{background:rgba(247,239,224,0.16);color:var(--creme);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.3),inset 0 1px 0 rgba(255,255,255,0.45),0 20px 40px -18px rgba(0,0,0,0.6)}
+.barre a.lien:hover{background:rgba(255,255,255,0.16)}
+.haut .texte{padding:20px 22px;border-radius:22px;background:rgba(247,239,224,0.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28),inset 0 1px 0 rgba(255,255,255,0.4)}
+.badge{background:rgba(247,239,224,0.2);color:var(--creme);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.4)}
+.haut .actions .bouton.creme{background:rgba(247,239,224,0.16);color:var(--creme);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35)}
+/* LE LOGO : on affiche le vrai fichier img/logo.png. S'il manque, il se retire et le nom en texte reste. */
+.barre .logo-fichier{height:30px;width:auto;margin-right:14px;display:block}
+.barre .logo-fichier + .marque{display:none}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="barre"><img class="logo-fichier" src="img/logo.png" alt="Logo Valois" onerror="this.remove()"><span class="marque">VALOIS</span><a class="lien" href="#services">Services</a><a class="lien" href="#photo">L'entreprise</a><a class="bouton orange" href="#photo">819 373-5522</a></nav>
+
+<header class="haut">
+  <p class="annee">1926</p>
+  <canvas class="scene3d" id="scene3d"></canvas>
+  <div class="badge"><span><b>100 ans</b>1926 à 2026</span></div>
+  <p class="texte">On déménage la Mauricie depuis 1926.</p>
+  <div class="actions"><a class="bouton orange" href="#photo">Demander une soumission</a><a class="bouton creme" href="#services">Voir les services</a></div>
+  <div class="route">
+    <!-- Le camion : une remorque, une cabine, trois roues. -->
+    <svg class="camion" viewBox="0 0 330 118" aria-label="Camion de déménagement">
+      <g class="caisse">
+        <rect x="4" y="6" width="214" height="82" rx="6" fill="#f7efe0"/>
+        <text x="22" y="60" font-family="Rubik, sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#15284b">VALOIS</text>
+        <path d="M226 34 h52 l34 30 v24 h-86 z" fill="#ee6b2a"/>
+        <path d="M236 42 h38 l22 20 h-60 z" fill="#a9cdf2"/>
+      </g>
+      <g fill="#0b1830"><circle class="roue" cx="56" cy="96" r="18"/><circle class="roue" cx="170" cy="96" r="18"/><circle class="roue" cx="278" cy="96" r="18"/></g>
+      <g fill="#f7efe0"><rect class="roue" x="50" y="90" width="12" height="12"/><rect class="roue" x="164" y="90" width="12" height="12"/><rect class="roue" x="272" y="90" width="12" height="12"/></g>
+    </svg>
+  </div>
+  <div class="bandeau"><div>
+    <span>Déménagement</span><span>■</span><span>Entreposage</span><span>■</span><span>Transport</span><span>■</span><span>Trois-Rivières</span><span>■</span><span>Mauricie</span><span>■</span><span>Centre-du-Québec</span><span>■</span><span>Trois générations</span><span>■</span>
+    <span>Déménagement</span><span>■</span><span>Entreposage</span><span>■</span><span>Transport</span><span>■</span><span>Trois-Rivières</span><span>■</span><span>Mauricie</span><span>■</span><span>Centre-du-Québec</span><span>■</span><span>Trois générations</span><span>■</span>
+  </div></div>
+</header>
+
+<section class="services" id="services">
+  <div class="entete"><h2 class="monte">Trois boîtes, <span>tout y entre.</span></h2><p class="monte">Entreprise familiale, trois générations. Soulève une boîte pour voir ce qu'il y a dedans.</p></div>
+  <div class="cartons">
+    <div class="carton monte"><span class="tampon">Boîte 1</span><h3>Déménagement</h3><p>À Trois-Rivières, en Mauricie et au Centre-du-Québec.</p></div>
+    <div class="carton monte"><span class="tampon">Boîte 2</span><h3>Entreposage</h3><p>Vos biens gardés le temps qu'il faut.</p></div>
+    <div class="carton monte"><span class="tampon">Boîte 3</span><h3>Transport</h3><p>Transport dédié, par nos propres camions.</p></div>
+  </div>
+</section>
+
+<section class="photo" id="photo">
+  <h2 class="monte">Cent ans <span>sur la route.</span></h2>
+  <div class="fenetre monte" role="img" aria-label="Camion Valois devant le pont"></div>
+  <div class="bas"><p class="monte">Demandez une soumission : on vous répond avec un prix clair avant de toucher à une boîte.</p><a class="numero monte" href="tel:8193735522">819 373-5522</a></div>
+</section>
+
+<footer class="pied"><div class="infos"><div><b>Valois</b>Trois-Rivières, depuis 1926</div><div><b>Téléphone</b>819 373-5522</div><div><b>Adresse et heures</b>À confirmer</div></div><p class="nom">VALOIS</p></footer>
+
+<script>
+// Les titres et les boîtes montent en entrant dans l'écran.
+const guetteur = new IntersectionObserver(function (entrees) {
+  entrees.forEach(function (entree) { if (entree.isIntersecting) entree.target.classList.add('vu'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.monte').forEach(function (element) { guetteur.observe(element); });
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="lib/base3d.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
