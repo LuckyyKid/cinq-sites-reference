@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salles de bain et céramique, version vivante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* ENTREPRENEUR EN SALLES DE BAIN ET CÉRAMIQUE.
+   L'objet du métier : le carreau. Le haut de page est un mur de carreaux qui se retournent en vague.
+   Le mot géant : MILLIMÈTRE, posé sur le mur. L'objet devenu interface : six carreaux, six promesses,
+   qui se retournent au survol. La vraie photo de salle de bain est dans un miroir rond. */
+:root{
+  /* RÉGLAGES : les couleurs (le bleu vient du site actuel) */
+  --bleu:#2f95e2; --bleu-pale:#bfe0f7; --marine:#0f2c47; --blanc:#f5f3ee; --sable:#e8d9bf; --noir:#12161a;
+  --joint:6px; --gros:'Unbounded',sans-serif; --texte:'Manrope',sans-serif;
+  --rebond:cubic-bezier(0.34,1.56,0.64,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanc);color:var(--noir);font-family:var(--texte);font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+.bouton{display:inline-flex;align-items:center;height:54px;padding:0 24px;border-radius:6px;font-family:var(--gros);font-weight:800;font-size:13.5px;text-transform:uppercase;transition:transform .35s var(--rebond)}
+.bouton:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.bouton.noir{background:var(--noir);color:var(--blanc)}.bouton.blanc{background:var(--blanc);color:var(--noir)}
+.barre{position:fixed;z-index:30;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px 7px 7px 20px;border-radius:10px;background:var(--blanc);box-shadow:0 12px 30px -12px rgba(0,0,0,0.5)}
+.barre .marque{margin-right:14px;font-family:var(--gros);font-weight:900;font-size:17px}
+.barre a.lien{padding:8px 12px;border-radius:6px;font-weight:700;font-size:14.5px}.barre a.lien:hover{background:var(--bleu-pale)}
+.barre .bouton{height:42px;margin-left:8px;padding:0 16px;font-size:11.5px;background:var(--bleu);color:#fff}
+
+/* 1. LE HAUT : un mur de carreaux. Chaque carreau se retourne à son tour, en vague, et change de bleu. */
+.haut{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--noir)}
+.mur{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr);gap:var(--joint);padding:var(--joint);perspective:1200px}
+.mur i{background:var(--bleu);animation:retourne 6s ease-in-out infinite;animation-delay:calc(var(--d) * 0.12s)}
+.mur i:nth-child(3n){background:var(--bleu-pale)}.mur i:nth-child(5n){background:var(--marine)}.mur i:nth-child(7n){background:var(--sable)}
+@keyframes retourne{0%,62%,100%{transform:rotateY(0)}74%{transform:rotateY(90deg)}86%{transform:rotateY(0)}}
+.mot{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);margin:0;font-family:var(--gros);font-weight:900;font-size:11.6vw;line-height:0.9;letter-spacing:-0.04em;white-space:nowrap;color:var(--blanc);text-transform:uppercase;text-shadow:0 8px 0 rgba(18,22,26,0.35)}
+.mot span{display:table;margin-bottom:10px;padding:6px 14px;background:var(--noir);font-size:0.3em;letter-spacing:0;color:var(--blanc);text-shadow:none;transform:rotate(-3deg)}
+.carte-haut{position:absolute;left:5vw;bottom:86px;max-width:420px;padding:22px 24px;border-radius:8px;background:var(--blanc);font-weight:700;font-size:19px;line-height:1.3;transform:rotate(-2deg);box-shadow:0 22px 30px -14px rgba(0,0,0,0.6)}
+.haut .actions{position:absolute;right:5vw;bottom:92px;display:flex;gap:10px}
+/* Le niveau à bulle : la bulle se promène, puis se centre. */
+.niveau{position:absolute;right:5vw;top:18vh;width:220px;height:46px;border-radius:23px;background:var(--sable);border:5px solid var(--noir);transform:rotate(6deg)}
+.niveau::before{content:'';position:absolute;left:50%;top:-5px;bottom:-5px;width:60px;margin-left:-30px;border-left:4px solid var(--noir);border-right:4px solid var(--noir)}
+.niveau i{position:absolute;top:6px;left:calc(50% - 15px);width:30px;height:24px;border-radius:50%;background:var(--blanc);animation:bulle 4s ease-in-out infinite}
+@keyframes bulle{0%{transform:translateX(-70px)}35%{transform:translateX(60px)}60%{transform:translateX(-20px)}80%,100%{transform:translateX(0)}}
+.bandeau{position:absolute;left:0;right:0;bottom:0;overflow:hidden;padding:12px 0;background:var(--blanc);font-family:var(--gros);font-weight:800;font-size:15px;text-transform:uppercase;white-space:nowrap}
+.bandeau div{display:inline-block;animation:defile 30s linear infinite}
+.bandeau span{margin:0 18px}.bandeau span:nth-child(even){color:var(--bleu)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* 2. LES SIX PROMESSES : six carreaux. Au survol un carreau se retourne et montre son dos. */
+.promesses{padding:120px 5vw 130px}
+.entete{display:flex;align-items:flex-end;gap:30px;margin-bottom:60px}
+.entete h2{flex:1;margin:0;font-family:var(--gros);font-weight:900;font-size:clamp(40px,6.2vw,100px);line-height:0.95;letter-spacing:-0.04em;text-transform:uppercase}
+.entete h2 span{color:var(--bleu)}
+.entete p{max-width:330px;font-weight:500}
+.pose{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--joint);padding:var(--joint);background:var(--noir);border-radius:10px;perspective:1400px}
+.carreau{position:relative;aspect-ratio:1.25;transform-style:preserve-3d;transition:transform .7s var(--rebond);cursor:pointer}
+.carreau:hover{transform:rotateY(180deg)}
+.carreau div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;backface-visibility:hidden;border-radius:3px}
+.carreau .dos{transform:rotateY(180deg);background:var(--noir);color:var(--blanc);justify-content:center;font-weight:500;font-size:18px}
+.carreau b{font-family:var(--gros);font-weight:800;font-size:clamp(17px,2vw,30px);line-height:1.05;text-transform:uppercase}
+.carreau small{font-family:var(--gros);font-weight:500;font-size:13px}
+.t1{background:var(--bleu);color:#fff}.t2{background:var(--blanc)}.t3{background:var(--bleu-pale)}.t4{background:var(--sable)}.t5{background:var(--marine);color:#fff}.t6{background:var(--blanc)}
+
+/* 3. LE MIROIR : la vraie photo dans un miroir rond qui se balance. */
+.miroir{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:110px 5vw;background:var(--bleu);color:#fff;overflow:hidden}
+.miroir h2{margin:0;font-family:var(--gros);font-weight:900;font-size:clamp(38px,5.6vw,92px);line-height:0.95;letter-spacing:-0.04em;text-transform:uppercase}
+.miroir h2 span{color:var(--noir)}
+.chiffres{display:flex;gap:26px;margin:34px 0}
+.chiffres b{display:block;font-family:var(--gros);font-weight:900;font-size:clamp(28px,3.4vw,54px);line-height:1}
+.rond{justify-self:center;width:min(36vw,440px);aspect-ratio:1;border-radius:50%;border:14px solid var(--noir);background:url(img/mkclm-salle.jpg) center / cover;transform-origin:50% -60px;animation:pend 5s ease-in-out infinite;box-shadow:0 40px 40px -20px rgba(0,0,0,0.5)}
+@keyframes pend{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.pied{padding:50px 5vw 0;background:var(--noir);color:var(--blanc);overflow:hidden}
+.pied .infos{display:flex;flex-wrap:wrap;gap:50px}.pied .infos b{display:block;color:var(--bleu)}
+.pied .nom{margin:24px 0 -1.6vw;font-family:var(--gros);font-weight:900;font-size:15.5vw;line-height:0.8;letter-spacing:-0.05em;text-align:center;white-space:nowrap;color:var(--bleu)}
+.monte{opacity:0;transform:translateY(50px);transition:opacity .7s,transform .9s var(--rebond)}.monte.vu{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .barre{left:12px;right:12px;transform:none;justify-content:space-between}.barre a.lien{display:none}
+  .mur{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(8,1fr)}
+  .mot{font-size:10.6vw;top:34%}.niveau{right:14px;top:84px;width:150px}
+  .carte-haut{left:20px;right:20px;bottom:136px;max-width:none;font-size:16.5px}
+  .haut .actions{left:20px;right:20px;bottom:62px}.haut .actions .bouton{flex:1;justify-content:center;height:50px;padding:0 6px;font-size:10.5px;white-space:nowrap}
+  .promesses{padding:80px 20px}.entete{display:block;margin-bottom:36px}.entete p{margin-top:16px}
+  .pose{grid-template-columns:1fr 1fr}.carreau{aspect-ratio:1}.carreau div{padding:14px}
+  .miroir{grid-template-columns:1fr;padding:80px 20px}.rond{width:70vw;margin-top:50px}.chiffres{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* LA SCÈNE 3D : un canevas transparent par-dessus le mot géant. Les vrais objets y sont dessinés par scene.js. */
+.scene3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* LE GRAIN : un bruit très léger sur toute la page, pour casser les aplats trop lisses. */
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23b)'/%3E%3C/svg%3E")}
+@media (max-width:860px){.scene3d{height:100%}}
+/* LE VERRE DÉPOLI (essai) : la barre, la carte et le bandeau laissent voir les carreaux qui bougent derrière, en flou. */
+.barre,.carte-haut,.bandeau{background:rgba(255,255,255,0.34);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.55),inset 0 1px 0 rgba(255,255,255,0.8),0 22px 40px -18px rgba(8,20,34,0.55)}
+.bandeau{box-shadow:inset 0 1px 0 rgba(255,255,255,0.7)}
+.haut .actions .bouton.blanc{background:rgba(255,255,255,0.34);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.6)}
+/* LE LOGO : on affiche le vrai fichier img/logo.png. S'il manque, il se retire et le nom en texte reste. */
+.barre .logo-fichier{height:30px;width:auto;margin-right:14px;display:block}
+.barre .logo-fichier + .marque{display:none}
+/* LA VIDÉO DE FOND (facultative) : si le fichier video/hero.mp4 existe, elle remplace le mur de carreaux. */
+.video-fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.haut.avec-video .video-fond{display:block}
+.haut.avec-video .scene3d{display:none}
+.haut.avec-video::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,22,26,0.15),rgba(18,22,26,0.55))}
+.haut.avec-video > *:not(.video-fond):not(.scene3d){z-index:2}
+
+/* AVANT ET APRÈS : deux images l'une sur l'autre. Le curseur décide jusqu'où on voit l'image « avant ». */
+.resultats{padding:120px 5vw 130px;background:var(--noir);color:var(--blanc)}
+.resultats .entete h2 span{color:var(--bleu)}
+.comparer{position:relative;--position:50%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#222;user-select:none}
+.comparer .apres,.comparer .avant{position:absolute;inset:0;background-size:cover;background-position:center}
+.comparer .apres{background-image:url(img/mkclm-salle.jpg)}
+/* L'image « avant » est coupée à droite du curseur. */
+.comparer .avant{clip-path:inset(0 calc(100% - var(--position)) 0 0);background:repeating-linear-gradient(135deg,#3a3f45 0 26px,#33383d 26px 52px);font-weight:700;font-size:15px;padding:74px 20px 0}
+.comparer .avant span{display:block;max-width:170px}
+.comparer .trait{position:absolute;top:0;bottom:0;left:var(--position);width:4px;margin-left:-2px;background:var(--blanc);pointer-events:none}
+.comparer .poignee{position:absolute;top:50%;left:var(--position);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.9),0 12px 24px -8px rgba(0,0,0,0.6);pointer-events:none}
+.comparer .etiquette{position:absolute;top:18px;padding:8px 14px;border-radius:8px;font-family:var(--gros);font-weight:800;font-size:12px;text-transform:uppercase;color:var(--noir);background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.8)}
+.comparer .etiquette.g{left:18px}.comparer .etiquette.d{right:18px}
+/* Les deux petits triangles de la poignée, dessinés avec des bordures. */
+.comparer .poignee::before,.comparer .poignee::after{content:'';position:absolute;top:50%;margin-top:-7px;border:7px solid transparent}
+.comparer .poignee::before{left:8px;border-right-color:var(--noir)}
+.comparer .poignee::after{right:8px;border-left-color:var(--noir)}
+/* Le vrai curseur est invisible et couvre toute l'image : on peut le glisser, ou utiliser les flèches du clavier. */
+.comparer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+/* LA GALERIE : trois réalisations. Au survol une carte se soulève. */
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.realisation{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#2a2f35 center / cover;transition:transform .5s var(--rebond)}
+.realisation:hover{transform:translateY(-12px) rotate(-1deg)}
+.realisation.vide{display:grid;place-items:center;padding:20px;text-align:center;font-weight:700;color:rgba(245,243,238,0.6);background:repeating-linear-gradient(135deg,#2a2f35 0 22px,#262b30 22px 44px)}
+.realisation span{position:absolute;left:12px;bottom:12px;padding:8px 12px;border-radius:8px;font-family:var(--gros);font-weight:800;font-size:11.5px;text-transform:uppercase;color:var(--noir);background:rgba(255,255,255,0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media (max-width:860px){.resultats{padding:80px 20px}.comparer{aspect-ratio:4/5}.galerie{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="barre"><img class="logo-fichier" src="img/logo.png" alt="Logo MKCLM" onerror="this.remove()"><span class="marque">MKCLM</span><a class="lien" href="#promesses">Notre approche</a><a class="lien" href="#resultats">Réalisations</a><a class="bouton" href="#miroir">Ma soumission</a></nav>
+
+<header class="haut">
+  <!-- Pour une vidéo de fond : dépose le fichier dans video/hero.mp4. Sans fichier, le mur de carreaux reste. -->
+  <video class="video-fond" id="video-fond" src="video/hero.mp4" autoplay muted loop playsinline></video>
+  <canvas class="scene3d" id="scene3d"></canvas>
+  <p class="mot"><span>Faites au</span>Millimètre.</p>
+  <div class="niveau"><i></i></div>
+  <p class="carte-haut">Salles de bain et céramique. Un seul entrepreneur, tout par écrit, de la soumission à l'inspection finale.</p>
+  <div class="actions"><a class="bouton noir" href="#miroir">Demander ma soumission</a><a class="bouton blanc" href="#promesses">Notre approche</a></div>
+  <div class="bandeau"><div>
+    <span>Salles de bain</span><span>◆</span><span>Céramique</span><span>◆</span><span>Licence RBQ</span><span>◆</span><span>Garantie écrite</span><span>◆</span><span>Montréal</span><span>◆</span><span>Laval</span><span>◆</span><span>Rive-Nord</span><span>◆</span><span>Rive-Sud</span><span>◆</span>
+    <span>Salles de bain</span><span>◆</span><span>Céramique</span><span>◆</span><span>Licence RBQ</span><span>◆</span><span>Garantie écrite</span><span>◆</span><span>Montréal</span><span>◆</span><span>Laval</span><span>◆</span><span>Rive-Nord</span><span>◆</span><span>Rive-Sud</span><span>◆</span>
+  </div></div>
+</header>
+
+<section class="promesses" id="promesses">
+  <div class="entete"><h2 class="monte">Six carreaux, <span>six promesses.</span></h2><p class="monte">Retourne un carreau pour lire ce qu'il y a derrière. Tout est sur ta soumission avant le premier coup de truelle.</p></div>
+  <div class="pose monte">
+    <div class="carreau"><div class="t1"><small>A1</small><b>Soumission en 2 jours</b></div><div class="dos">Tu écris, on répond dans les deux jours.</div></div>
+    <div class="carreau"><div class="t2"><small>A2</small><b>Un seul entrepreneur</b></div><div class="dos">La même équipe de la démolition à la finition.</div></div>
+    <div class="carreau"><div class="t3"><small>A3</small><b>Garantie écrite</b></div><div class="dos">Elle est sur papier, pas juste promise.</div></div>
+    <div class="carreau"><div class="t4"><small>B1</small><b>Licence RBQ</b></div><div class="dos">Le numéro est affiché sur chaque soumission.</div></div>
+    <div class="carreau"><div class="t5"><small>B2</small><b>Assurance responsabilité</b></div><div class="dos">Ton chantier est couvert du premier au dernier jour.</div></div>
+    <div class="carreau"><div class="t6"><small>B3</small><b>Inspection finale</b></div><div class="dos">On fait le tour ensemble avant de fermer le chantier.</div></div>
+  </div>
+</section>
+
+<section class="resultats" id="resultats">
+  <div class="entete"><h2 class="monte">Avant, <span>après.</span></h2><p class="monte">Glisse le curseur pour passer de l'ancienne salle de bain à la nouvelle.</p></div>
+  <div class="comparer monte" id="comparer">
+    <div class="apres" role="img" aria-label="La salle de bain après les travaux"></div>
+    <div class="avant"><span>Photo « avant » à fournir par le client</span></div>
+    <span class="etiquette g">Avant</span><span class="etiquette d">Après</span>
+    <span class="trait"></span><span class="poignee"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Déplacer la séparation entre avant et après">
+  </div>
+  <div class="galerie">
+    <div class="realisation monte" style="background-image:url(img/mkclm-salle.jpg)"><span>Salle de bain, miroir rond</span></div>
+    <div class="realisation vide monte">Photo d'une réalisation à fournir</div>
+    <div class="realisation vide monte">Photo d'une réalisation à fournir</div>
+  </div>
+</section>
+
+<section class="miroir" id="miroir">
+  <div><h2 class="monte">Ta salle de bain, <span>mesurée avant d'être promise.</span></h2>
+    <div class="chiffres monte"><div><b>2024</b>En affaires depuis</div><div><b>20+</b>Projets livrés</div><div><b>2 jours</b>Délai de réponse</div></div>
+    <a class="bouton noir monte">Demander ma soumission</a></div>
+  <div class="rond monte" role="img" aria-label="Salle de bain réalisée : miroir rond, robinetterie noire"></div>
+</section>
+
+<footer class="pied"><div class="infos"><div><b>Territoire</b>Montréal, Laval, Rive-Nord et Rive-Sud</div><div><b>Licence RBQ</b>Numéro à reprendre du site actuel</div></div><p class="nom">MKCLM</p></footer>
+
+<script>
+// Les titres et les blocs montent en entrant dans l'écran.
+const guetteur = new IntersectionObserver(function (entrees) {
+  entrees.forEach(function (entree) { if (entree.isIntersecting) entree.target.classList.add('vu'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.monte').forEach(function (element) { guetteur.observe(element); });
+</script>
+<script>
+// AVANT ET APRÈS : la valeur du curseur (0 à 100) devient la position de la séparation.
+const comparer = document.getElementById('comparer');
+comparer.querySelector('input').addEventListener('input', function (evenement) {
+  comparer.style.setProperty('--position', evenement.target.value + '%');
+});
+// VIDÉO DE FOND : dès que la vidéo a chargé une image, elle remplace le mur de carreaux.
+const video = document.getElementById('video-fond');
+video.addEventListener('loadeddata', function () { video.parentElement.classList.add('avec-video'); });
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="lib/base3d.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
